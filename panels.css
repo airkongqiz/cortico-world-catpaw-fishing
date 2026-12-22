@@ -1,0 +1,61 @@
+:host{display:block;font-family:var(--sans,inherit);color:var(--ink,inherit);font-size:15px;line-height:1.55}
+*{box-sizing:border-box}
+button,input,select{font:inherit;color:inherit}
+button,select,summary,input[type=checkbox]{cursor:pointer}
+[hidden]{display:none!important}
+button{border-radius:10px;padding:8px 15px;background:var(--sheet-2);border:1px solid var(--line-2);font-weight:600;font-size:14px}
+button:hover{border-color:var(--accent);filter:brightness(1.06)}
+button:disabled{opacity:.55;cursor:wait}
+.head,.chips,.commands,.bigActions,.journal,label{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.head{justify-content:space-between;margin-bottom:14px}
+.head h2{font-size:22px;margin:0;letter-spacing:.05em}
+.head small,small,.sub,time{color:var(--ink-soft)}
+.head strong{font-size:23px;color:var(--accent);font-variant-numeric:tabular-nums}
+#notice{position:sticky;top:0;z-index:1;padding:10px 14px;background:var(--sheet-2);border-left:4px solid var(--accent);margin-bottom:12px;border-radius:6px}
+.sub{margin:4px 0 16px}
+.chips{margin-bottom:18px}
+.chips button{background:transparent;border-radius:30px;padding:5px 15px;color:var(--ink-soft)}
+.chips .picked{background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent);border-color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,305px),1fr));gap:14px}
+.card,details{border:1px solid var(--line);border-radius:16px;background:var(--sheet);padding:18px}
+.card{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:14px}
+.fishArt,.token{display:grid;place-items:center;background:var(--sheet-2);font-size:29px;width:64px;height:60px;border-radius:14px}
+.fishArt{background:color-mix(in srgb,var(--tone) 16%,var(--sheet))}
+.fishArt>.token{background:none}
+.portrait{width:100%;display:block}
+.info strong{font-size:17px}.info small{display:block;margin-top:4px;overflow-wrap:anywhere}
+.commands{grid-column:1/-1}
+.commands button{flex:1;white-space:nowrap;padding:8px}
+.gold{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.nothing{min-height:140px;display:grid;place-content:center;text-align:center;border:1px dashed var(--line-2);color:var(--ink-soft);border-radius:12px}
+.nothing svg{display:none}
+.journal{padding:14px 0;border-bottom:1px solid var(--line);gap:16px}
+time{font-size:13px}
+.bigActions{padding:12px 0 20px}
+summary{font-weight:700;font-size:17px}
+details{margin-bottom:12px}
+details[open] summary{margin-bottom:10px}
+label{justify-content:space-between;padding:9px 0}
+label+label{border-top:1px solid var(--line)}
+select,input{width:128px;padding:7px 10px;border:1px solid var(--line-2);border-radius:9px;background:var(--paper);accent-color:var(--accent)}
+label span input{width:84px}
+select[data-setting="config.details"]{width:148px}
+input[type=checkbox]{width:20px;height:20px}
+.sticky{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:14px 0}
+.aquarium,.pantry{margin-bottom:16px}
+.jarBody span{color:#553319}
+progress{width:100%;accent-color:var(--accent)}
+.head{padding:18px 20px 19px;position:relative;isolation:isolate;overflow:hidden;border-radius:16px;background:linear-gradient(115deg,#133b45,#276c70 68%,#5ea898);color:#fff6de}
+.head:before,.head:after{position:absolute;content:"";width:65%;height:87px;bottom:-68px;left:-10%;border-radius:50%;background:#9ae0ce4a;box-shadow:165px -6px 0 #73c7bf42,380px 4px 0 #c2e6d338,610px 5px 0 #9ae0ce50;z-index:-1}
+.head:after{left:24%;bottom:-78px;transform:rotate(-3deg)}
+.head h2{font-family:"STZhongsong","Songti SC","SimSun",serif;letter-spacing:.12em;font-size:24px}
+.head small{color:#d2ebdf;font-weight:500}
+.head strong{color:#ffe1a4}
+.head span{display:flex;align-items:center}
+.head span:before{content:"";width:14px;height:14px;margin-right:7px;border-radius:50%;background:radial-gradient(circle,#db903e 32%,#ffde7b 35% 55%,#bd792d 57%);border:1px solid #ffec9b}
+.card:has(.fishArt) .info small{font-size:13px;line-height:1.72}
+.card .info em{font-family:Georgia,serif;font-size:14px;display:inline-block;line-height:1.25;padding:3px 0}
+.card .commands button{font-size:13px;padding-inline:6px}
+@media(max-width:400px){.head{padding:15px}.head h2{font-size:20px}.head strong{font-size:18px}}
+
+.card .info .stamp{color:color-mix(in srgb,var(--ink,currentColor) 72%,#47af9d)}

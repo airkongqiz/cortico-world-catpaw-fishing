@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>悠游渔场 · 午后小池塘</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="fish" viewBox="0 0 36 24">
+    <path d="M10 12C16 1 28 1 35 12C28 23 16 23 10 12L2 20Q4 12 2 4Z" fill="currentColor" stroke="none"/>
+    <circle cx="28" cy="10" r="1.8" fill="#153e42" stroke="none"/>
+  </symbol>
+  <symbol id="gear" viewBox="0 0 24 24">
+    <path d="M10 2h4l.8 2.6 2 .9 2.4-1.1 2.2 3.4-1.8 2.1v4.2l1.8 2.1-2.2 3.4-2.4-1.1-2 .9L14 22h-4l-.8-2.6-2-.9-2.4 1.1-2.2-3.4 1.8-2.1V9.9L2.6 7.8l2.2-3.4 2.4 1.1 2-.9Z"/><circle cx="12" cy="12" r="3.5"/>
+  </symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="basket" viewBox="0 0 24 24"><path d="M3 10h18l-2 10H5ZM2 10h20M7 10l4-7m6 7-4-7M9 14v2m6-2v2"/></symbol>
+  <symbol id="soundOn" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3ZM16 9q3 3 0 6M19 5q7 7 0 14"/></symbol>
+  <symbol id="soundOff" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3ZM17 10l5 5m0-5-5 5"/></symbol>
+  <symbol id="hook" viewBox="0 0 24 24"><circle cx="17" cy="4" r="2.5"/><path d="M17 7v8a6 6 0 1 1-12 0v-4l4 4"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+<main id="game">
+  <div class="scenery"></div><div id="lighting" aria-hidden="true"></div><div id="season" aria-hidden="true"></div><div id="weather" aria-hidden="true"></div>
+  <div id="angler" aria-hidden="true"></div>
+  <header>
+    <div class="brand"><strong><svg><use href="#fish"/></svg>悠游渔场</strong>
+      <button id="gearOpen" aria-label="选择钓场与装备"><svg><use href="#pin"/></svg><span id="locationName">午后小池塘</span><svg><path d="M5 7l4 4 4-4"/></svg></button></div>
+    <!-- offline -->
+    <nav aria-label="渔场操作">
+      <button id="wallet" aria-label="商店"><i class="coin">金</i><b id="cash">120</b></button>
+      <button id="bag" aria-label="查看鱼篓"><svg><use href="#basket"/></svg>鱼篓 <b id="count">0</b></button>
+      <button id="audio" aria-label="开启音效"><svg><use href="#soundOff"/></svg></button>
+      <button id="settings" aria-label="钓鱼设置"><svg><use href="#gear"/></svg></button>
+    </nav>
+    <!-- /offline -->
+  </header>
+  <!-- offline -->
+  <button id="home"><svg><use href="#basket"/></svg>渔场小屋</button>
+  <!-- /offline -->
+  <button id="voyage" hidden></button>
+  <section class="play" aria-label="钓鱼">
+    <div class="bubble" aria-live="polite"><svg><use href="#fish"/></svg><span id="message">准备钓具中…</span></div>
+    <div class="reelSlot"><div class="board" hidden>
+      <svg class="dial" viewBox="0 0 420 246" aria-hidden="true">
+        <defs>
+          <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#235b61"/><stop offset="1" stop-color="#0e343d"/></linearGradient>
+          <linearGradient id="mint" x2="0" y2="1"><stop stop-color="#b6fe9d"/><stop offset="1" stop-color="#4de6ae"/></linearGradient>
+        </defs>
+        <path d="M12 207a198 198 0 1 1 396 0q0 26-26 26H38q-26 0-26-26Z" stroke="#113d43" stroke-width="13" fill="#123f44"/>
+        <path d="M12 207a198 198 0 1 1 396 0q0 22-22 22H34q-22 0-22-22Z" stroke="#fff5d7" stroke-width="8" fill="url(#sea)"/>
+        <g id="measure">
+          <path d="M41 207a169 169 0 0 1 338 0" stroke="#123c45" stroke-width="43" fill="none"/>
+          <path d="M41 207a169 169 0 0 1 338 0" stroke="#408087" stroke-width="34" fill="none"/>
+          <path id="target" stroke="url(#mint)" stroke-width="36" fill="none"/>
+          <g id="ticks" stroke="#fffbe4"></g>
+          <g id="needle" transform="rotate(0 210 207)">
+            <path d="M20 211L210 196v23Z" fill="#092d36" opacity=".65"/>
+            <path d="M19 207L210 198v18Z" fill="#ff935c" stroke="#fff6da" stroke-width="3" stroke-linejoin="round"/>
+          </g>
+          <circle cx="210" cy="205" r="29" fill="#123a40"/>
+          <circle cx="210" cy="205" r="23" fill="#ffae60" stroke="#fff3d4" stroke-width="4"/>
+          <use href="#fish" x="195" y="195" width="30" height="20" color="#713e2d"/>
+        </g>
+      </svg>
+      <div id="score">
+        <span id="hits"></span><i></i><span id="lives"></span><i></i>
+        <span id="countdown" role="timer" aria-label="收线剩余时间"></span>
+        <div class="timeTrack" aria-hidden="true"><div id="timeBar"></div></div>
+      </div>
+    </div></div>
+    <div class="resultSlot"><div><div id="summary" hidden><svg><use href="#fish"/></svg><strong></strong><span></span></div></div></div>
+    <button id="action" disabled><svg><use href="#hook"/></svg><span>抛竿</span><kbd>空格</kbd></button>
+    <div id="hint"></div>
+  </section>
+  <!-- offline -->
+  <div class="mode" role="group" aria-label="钓鱼方式">
+    <button id="human" aria-pressed="true">我来钓</button>
+    <button id="ai" aria-pressed="false">AI 试钓</button>
+  </div>
+  <!-- /offline -->
+</main>
+<dialog id="catchCard" aria-labelledby="catchName" aria-describedby="catchNote catchStore">
+  <form method="dialog">
+    <div class="catchHead">
+      <span id="catchPlace"></span>
+      <button class="close" aria-label="关闭详情" value="close"><svg><use href="#x"/></svg></button>
+      <div class="catchLight" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div id="catchArt" aria-hidden="true"></div>
+      <h2 id="catchName"></h2>
+      <div id="catchLatin"></div><div id="catchMarks"></div>
+    </div>
+    <div class="catchBody">
+      <p id="catchNote"></p>
+      <dl>
+        <div id="weightRow"><dt>重量</dt><dd id="catchWeight"></dd></div>
+        <div id="lengthRow"><dt>体长</dt><dd id="catchLength"></dd></div>
+        <div><dt>稀有度</dt><dd id="catchGrade"></dd></div>
+        <div><dt>市场售价</dt><dd id="catchPrice"></dd></div>
+      </dl>
+      <div id="catchStore"></div>
+      <div class="catchActions">
+        <button value="close">收竿</button>
+        <button class="done" id="castAgain" value="cast">再抛一竿</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+<dialog id="boat" aria-labelledby="boatTitle">
+  <form method="dialog">
+    <h2 id="boatTitle">本次出航</h2><button class="close" aria-label="关闭"><svg><use href="#x"/></svg></button>
+    <p id="boatTip"></p><div id="cargo"></div><p id="boatRules"></p>
+    <button id="sail" class="done" value="return">返航入库</button>
+  </form>
+</dialog>
+<!-- offline -->
+<dialog id="options" aria-labelledby="optionsTitle">
+  <form method="dialog">
+    <h2 id="optionsTitle">钓鱼设置</h2><button class="close" aria-label="关闭"><svg><use href="#x"/></svg></button>
+    <p>鱼越稀有，收线时间越短。调慢指针也会延长倒计时。</p>
+    <label>钓获提示<select id="details"><option value="1">每次弹出详情</option><option value="0">仅简略提示</option></select></label>
+    <label>需要命中<select id="goal"><option value="1">1 次</option><option value="2" selected>2 次</option><option value="3">3 次</option></select></label>
+    <label>允许失误<select id="allowance"><option value="0">0 次</option><option value="1" selected>1 次</option><option value="2">2 次</option></select></label>
+    <label>指针速度<select id="speed"><option value="2400">慢速</option><option value="1600" selected>标准</option><option value="1000">快速</option></select></label>
+    <label>基础绿区宽度<select id="width"><option value="56">宽松 56°</option><option value="40" selected>标准 40°</option><option value="26">精准 26°</option></select></label>
+    <p>AI 试钓 · 本地模拟，不调用模型</p>
+    <label>成功率 <input id="chance" type="range" min="0" max="100" value="80"><output for="chance">80%</output></label>
+    <button type="button" id="advanced">概率、价格、养殖与 AI 权限 ›</button>
+    <button class="done" value="apply">应用设置</button>
+  </form>
+</dialog>
+<!-- /offline -->
+<dialog id="tackle" aria-labelledby="tackleTitle">
+  <form method="dialog">
+    <h2 id="tackleTitle">钓场与装备</h2><button type="button" class="close" aria-label="关闭"><svg><use href="#x"/></svg></button>
+    <label>钓场<select id="spot"></select></label>
+    <label>鱼竿<select id="rod"></select></label>
+    <label>饵料<select id="bait"></select></label>
+    <div id="rodInfo"></div>
+    <p>成功收鱼后，各鱼种的出现概率</p>
+    <div id="pool"></div><button id="getGear" type="button">去商店购买装备与通行证 ›</button>
+    <button class="done" value="apply">换好装备</button>
+  </form>
+</dialog>
+<!-- offline -->
+<dialog id="inventory" aria-label="渔场小屋">
+  <div class="lodgeHead"><h2 id="inventoryTitle">渔场小屋</h2><span><i class="coin">金</i><b id="balance"></b></span>
+    <button class="close" aria-label="关闭"><svg><use href="#x"/></svg></button>
+  </div>
+  <div id="tabs"></div>
+  <div id="notice" role="status" hidden></div>
+  <div id="pages"></div>
+</dialog>
+<!-- /offline -->
+<script src="rules.js"></script>
+<script src="harbor.js"></script>
+<script src="scenes.js"></script>
+<script src="portraits.js"></script>
+<script src="angler.js"></script>
+<script src="aquarium.js"></script>
+<script src="lodge.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

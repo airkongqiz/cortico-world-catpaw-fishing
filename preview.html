@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>悠游渔场 · World 页签预览</title>
+<style>
+:root{color-scheme:dark;--paper:#131315;--sheet:#1e1e21;--sheet-2:#29292d;--line:#343437;--line-2:#414145;--ink:#eeeef0;--ink-soft:#b5b5b9;--accent:#f2a663;--on-accent:#2d1d15;--sans:"Microsoft YaHei UI",sans-serif}
+:root.light{color-scheme:light;--paper:#f5f6f5;--sheet:#fff;--sheet-2:#edf1ed;--line:#ddd;--line-2:#ccc;--ink:#19191a;--ink-soft:#626467;--accent:#238369;--on-accent:white}
+body{max-width:1110px;margin:0 auto;background:var(--paper);color:var(--ink);font:16px var(--sans);padding:clamp(12px,4vw,48px)}
+header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between}
+h1{font-size:26px;margin:0}p{font-size:14px;color:var(--ink-soft);margin:12px 0 22px}
+nav{border-block:1px solid var(--line);gap:6px 22px;margin-bottom:26px}
+button{cursor:pointer;background:none;color:var(--ink-soft);font:inherit;border:0;padding:14px 4px}
+button:hover{color:var(--ink)}button[aria-pressed=true]{font-weight:bold;color:var(--ink);box-shadow:inset 0 -3px currentColor}
+#theme{padding:6px 12px;border:1px solid var(--line-2);border-radius:18px;font-size:14px}
+</style>
+<header><h1>悠游渔场</h1><div><button id="resetPreview">重置试玩</button>　<button id="theme">切换明暗</button></div></header>
+<p id="saveNote">World 页签预览 · 试玩进度保存在本机，关闭页面后暂停计时。不会连接 Coopanion。</p>
+<nav></nav><main></main>
+<script type="module">
+// BUNDLE
+const H=client.Harbor;
+let data=H.fresh(),current,guard;
+const memo=new Map(),root=document.querySelector("main"),nav=document.querySelector("nav");
+function id(){return Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>x.toString(16).padStart(8,"0")).join("");}
+const storageKey="catpaw-world-preview-v1";
+let raw,temporary=false,resetting=false;
+function storageWarning(text){temporary=true;document.querySelector("#saveNote").textContent=text;}
+try{raw=localStorage.getItem(storageKey);}
+catch{storageWarning("浏览器存储不可用，当前试玩进度只保留到关闭页面。");}
+if(raw){
+  try{data=H.parseSave(raw);}
+  catch{storageWarning("无法读取试玩存档，原文件已保留。本次为临时试玩。");}
+}
+function persist(){
+  if(temporary||resetting)return;
+  try{localStorage.setItem(storageKey,JSON.stringify(H.freeze(data)));}
+  catch{storageWarning("无法保存试玩进度，请保留页面。");}
+}
+function checkpoint(){if(H.pending(data))persist();}
+function tick(){
+  const now=Date.now();
+  if(!H.due(data,now))return;
+  H.mature(data,now);
+  data.revision++;
+  persist();
+}
+if(!raw)for(const roll of [.05,.43,.75,.85,.90,.995]){
+  const player=roll===.43?"AI":"我";
+  const cmd={op:"cast",loadout:data.loadout,config:data.config,key:id(),clicks:[{start:20,angle:30},{start:60,angle:80}]};
+  data=H.run(data,cmd,player,Date.now(),()=>roll).state;
+}
+async function select(def){
+  const warning=guard?.();
+  if(warning&&!confirm(warning))return;
+  current?.abort();guard=null;
+  root.replaceChildren();
+  const ctrl=current=new AbortController(),signal=ctrl.signal;
+  for(const button of nav.children)button.setAttribute("aria-pressed",button.dataset.id===def.id);
+  const ctx={root,signal,panelId:def.id,guardLeave(fn){guard=fn;},
+    memo:{get:(k,d)=>memo.get(k)??d,set:(k,v)=>memo.set(k,v)},
+    stream(){return {dispose(){}};},
+    interval(fn,ms){const tick=setInterval(fn,ms);signal.addEventListener("abort",()=>clearInterval(tick));},
+    async invoke(method,[input]=[]){
+      if(method==="snapshot"){tick();return structuredClone(data);}
+      if(!def.actions.includes(method==="play"?input?.op:method))throw Error("当前页签不支持此操作");
+      if(method==="play"&&["record","equip","configure"].includes(input.op))throw Error("不支持的操作。");
+      const cmd=method==="record"?{...input,op:"cast"}:method==="equip"?{op:"equip",loadout:input,key:id()}:
+        method==="configure"?{op:"configure",config:input,key:id()}:input;
+      try{
+        const result=H.run(data,cmd);
+        data=result.state;
+        persist();
+        return structuredClone(method==="equip"||method==="configure"?data:result);
+      }catch(e){if(method==="play")return {error:e.message,state:data};throw e;}
+    }
+  };
+  const handle=await panels[def.id].mount(ctx);
+  if(signal.aborted)handle?.dispose();
+  else signal.addEventListener("abort",()=>handle?.dispose(),{once:true});
+}
+window.addEventListener("pagehide",checkpoint);
+window.addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)checkpoint();});
+setInterval(checkpoint,15000);
+document.querySelector("#resetPreview").onclick=()=>{
+  if(!confirm("清空这份试玩进度并恢复六件示例收获？离线版和 Coopanion 不受影响。"))return;
+  resetting=true;
+  try{localStorage.removeItem(storageKey);}catch{}
+  location.reload();
+};
+for(const d of defs){
+  const button=document.createElement("button");
+  button.textContent=d.title;button.dataset.id=d.id;button.onclick=()=>select(d);
+  nav.append(button);
+}
+document.querySelector("#theme").onclick=()=>document.documentElement.classList.toggle("light");
+select(defs.find(d=>d.id===location.hash.slice(1))??defs[0]);
+</script>
+</html>

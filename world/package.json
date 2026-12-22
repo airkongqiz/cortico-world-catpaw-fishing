@@ -1,0 +1,56 @@
+{
+  "name": "cortico-world-catpaw-fishing",
+  "version": "1.5.0",
+  "description": "悠游渔场 · 和 Coo 一起钓鱼、养鱼、分享小鱼干，记下两个人的渔场纪录。",
+  "type": "module",
+  "main": "./index.js",
+  "exports": "./index.js",
+  "keywords": [
+    "cortico-world",
+    "coopanion",
+    "fishing",
+    "aquarium"
+  ],
+  "files": [
+    "index.js",
+    "praise.js",
+    "panels.cjs",
+    "rules.cjs",
+    "harbor.cjs",
+    "webui.js",
+    "ENV_PROMPT.md",
+    "describe.json",
+    "icon.png",
+    "screenshots",
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md"
+  ],
+  "cortico": {
+    "kind": "world",
+    "api": 6,
+    "displayName": "悠游渔场",
+    "webUiClient": "webui.js",
+    "describe": "describe.json",
+    "tags": [
+      "game"
+    ],
+    "locales": {
+      "en": {
+        "displayName": "Easygoing Fishing",
+        "description": "Fish with Coo, raise and name fish, share snacks and keep a journal together. Game text is in Chinese."
+      }
+    },
+    "icon": "icon.png",
+    "screenshots": [
+      "screenshots/dusk.png",
+      "screenshots/reward.png",
+      "screenshots/named.png",
+      "screenshots/snacks.png",
+      "screenshots/records.png",
+      "screenshots/night.png"
+    ]
+  },
+  "author": "Airz",
+  "license": "SEE LICENSE IN LICENSE"
+}
